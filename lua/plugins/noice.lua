@@ -1,20 +1,12 @@
-return {
-	"folke/noice.nvim",
-	event = "VeryLazy",
-	dependencies = {
-		"MunifTanjim/nui.nvim",
-		{
-			"rcarriga/nvim-notify",
-			opts = {
-				timeout = 3000,
-				stages = "static",
-				top_down = false,
-				render = "compact",
-			},
-		},
-	},
+return function()
+	require("notify").setup({
+		timeout = 3000,
+		stages = "static",
+		top_down = false,
+		render = "compact",
+	})
 
-	opts = {
+	require("noice").setup({
 		cmdline = {
 			enabled = true,
 			view = "cmdline_popup",
@@ -57,5 +49,5 @@ return {
 				size = { width = "60%", height = "auto" },
 			},
 		},
-	},
-}
+	})
+end

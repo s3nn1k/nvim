@@ -1,38 +1,27 @@
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-	vim.fn.system({
-		"git",
-		"clone",
-		"--filter=blob:none",
-		"--branch=stable",
-		"https://github.com/folke/lazy.nvim.git",
-		lazypath,
-	})
-end
-vim.opt.rtp:prepend(lazypath)
-
-require("lazy").setup({
-	spec = {
-		{ import = "plugins" },
-	},
-
-	performance = {
-		rtp = {
-			disabled_plugins = {
-				"tutor",
-				"gzip",
-				"tarPlugin",
-				"zipPlugin",
-				"rplugin",
-			},
-		},
-	},
-	checker = {
-		enabled = true,
-		notify = false,
-	},
-	change_detection = {
-		enabled = true,
-		notify = false,
-	},
+vim.pack.add({
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+	{ src = "https://github.com/nvim-tree/nvim-web-devicons" },
+	{ src = "https://github.com/nvim-lua/plenary.nvim" },
+	{ src = "https://github.com/MunifTanjim/nui.nvim" },
+	{ src = "https://github.com/rcarriga/nvim-notify" },
+	{ src = "https://github.com/folke/noice.nvim" },
+	{ src = "https://github.com/nvim-telescope/telescope.nvim", version = "master" },
+	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
+	{ src = "https://github.com/stevearc/conform.nvim" },
+	{ src = "https://github.com/stevearc/oil.nvim" },
+	{ src = "https://github.com/obsidian-nvim/obsidian.nvim" },
+	{ src = "https://github.com/s3nn1k/sqlrun" },
 })
+
+for _, name in ipairs({
+	"treesitter",
+	"noice",
+	"telescope",
+	"lualine",
+	"conform",
+	"oil",
+	"obsidian",
+	"sqlrun",
+}) do
+	require("plugins." .. name)()
+end

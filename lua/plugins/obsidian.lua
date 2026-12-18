@@ -1,8 +1,3 @@
-local frontmatter
-local notify_workspace
-local note_id
-local note_path
-
 local function new_note_from_template()
 	local source_path = Obsidian.workspace.root
 	require("obsidian.actions").new_from_template(nil, nil, function(new_note)
@@ -10,31 +5,45 @@ local function new_note_from_template()
 	end, { source_path = source_path })
 end
 
-local spec = {
-	"obsidian-nvim/obsidian.nvim",
-	version = "*",
-	dependencies = {
-		"nvim-telescope/telescope.nvim",
-	},
-	ft = "markdown",
-	cmd = "Obsidian",
-	keys = {
-		{ "<leader>on", "<cmd>Obsidian new<cr>", desc = "Obsidian: new note" },
-		{ "<leader>ot", "<cmd>Obsidian tags<cr>", desc = "Obsidian: vault tags" },
-		{ "<leader>op", new_note_from_template, desc = "Obsidian: new note from preset" },
-		{ "<leader>ow", "<cmd>Obsidian workspace<cr>", desc = "Obsidian: switch workspace" },
-	},
-	init = function()
-		vim.g.obsidian_default_keymap = false
-		vim.api.nvim_create_autocmd("User", {
-			pattern = "ObsidianWorkpspaceSet", -- опечатка в паттерне самого плагина
-			callback = notify_workspace,
-		})
-	end,
-}
+local function frontmatter(note)
+	local today = os.date("%Y-%m-%d %H:%M")
+	local out = {
+		id = note.id,
+		aliases = note.aliases,
+		tags = note.tags,
+		created = (note.metadata and note.metadata.created) or today,
+		updated = today,
+	}
+	if note.metadata then
+		for key, value in pairs(note.metadata) do
+			if key ~= "created" and key ~= "updated" then
+				out[key] = value
+			end
+		end
+	end
+	return out
+end
 
-function spec.opts()
-	return {
+local function notify_workspace(event)
+	vim.notify("Obsidian: " .. event.data.workspace.name)
+end
+
+local function note_id(title)
+	return title or os.date("%Y-%m-%d-%H%M%S")
+end
+
+local function note_path(path_spec)
+	return (path_spec.dir / tostring(path_spec.id)):with_suffix(".md")
+end
+
+return function()
+	vim.g.obsidian_default_keymap = false
+	vim.api.nvim_create_autocmd("User", {
+		pattern = "ObsidianWorkpspaceSet", -- опечатка в паттерне самого плагина
+		callback = notify_workspace,
+	})
+
+	require("obsidian").setup({
 		workspaces = {
 			{ name = "personal", path = "~/vaults/personal" },
 			{ name = "work", path = "~/vaults/work" },
@@ -79,38 +88,10 @@ function spec.opts()
 		},
 
 		link = { auto_update = false },
-	}
-end
+	})
 
-frontmatter = function(note)
-	local today = os.date("%Y-%m-%d %H:%M")
-	local out = {
-		id = note.id,
-		aliases = note.aliases,
-		tags = note.tags,
-		created = (note.metadata and note.metadata.created) or today,
-		updated = today,
-	}
-	if note.metadata then
-		for key, value in pairs(note.metadata) do
-			if key ~= "created" and key ~= "updated" then
-				out[key] = value
-			end
-		end
-	end
-	return out
+	vim.keymap.set("n", "<leader>on", "<cmd>Obsidian new<cr>", { desc = "Obsidian: new note" })
+	vim.keymap.set("n", "<leader>ot", "<cmd>Obsidian tags<cr>", { desc = "Obsidian: vault tags" })
+	vim.keymap.set("n", "<leader>op", new_note_from_template, { desc = "Obsidian: new note from preset" })
+	vim.keymap.set("n", "<leader>ow", "<cmd>Obsidian workspace<cr>", { desc = "Obsidian: switch workspace" })
 end
-
-notify_workspace = function(event)
-	vim.notify("Obsidian: " .. event.data.workspace.name)
-end
-
-note_id = function(title)
-	return title or os.date("%Y-%m-%d-%H%M%S")
-end
-
-note_path = function(path_spec)
-	return (path_spec.dir / tostring(path_spec.id)):with_suffix(".md")
-end
-
-return spec
