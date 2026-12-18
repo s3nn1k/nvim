@@ -8,7 +8,7 @@ return function()
 			typescript = { "prettier" },
 			typescriptreact = { "prettier" },
 			json = { "prettier" },
-			markdown = { "prettier_md" },
+			markdown = { "prettier_md", "injected" },
 			yaml = { "prettier" },
 			toml = { "taplo" },
 			sql = { "sql_formatter" },
@@ -29,8 +29,34 @@ return function()
 					"off",
 				},
 			},
+			prettier_jsonc = {
+				command = "prettier",
+				args = { "--parser", "jsonc", "--trailing-comma", "none", "--print-width", "80" },
+			},
 			sql_formatter = {
 				args = { "--language", "postgresql" },
+			},
+			injected = {
+				options = {
+					ignore_errors = false,
+					lang_to_ft = {
+						jsx = "javascriptreact",
+						tsx = "typescriptreact",
+					},
+					lang_to_ext = {
+						javascriptreact = "jsx",
+						typescriptreact = "tsx",
+						jsx = "jsx",
+						tsx = "tsx",
+						sql = "sql",
+					},
+					lang_to_formatters = {
+						go = { "gofmt" },
+						sql = { "sql_formatter" },
+						json = { "prettier_jsonc" },
+						jsonc = { "prettier_jsonc" },
+					},
+				},
 			},
 		},
 
