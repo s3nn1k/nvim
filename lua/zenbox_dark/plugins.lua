@@ -26,10 +26,4 @@ return {
 	NotifyTRACEIcon = { link = "NotifyTRACETitle" },
 	NotifyDEBUGTitle = { fg = palette.comment },
 	NotifyDEBUGIcon = { link = "NotifyDEBUGTitle" },
-	NotifyBorder = { fg = palette.overlay1 },
-	NotifyERRORBorder = { link = "NotifyBorder" },
-	NotifyWARNBorder = { link = "NotifyBorder" },
-	NotifyINFOBorder = { link = "NotifyBorder" },
-	NotifyTRACEBorder = { link = "NotifyBorder" },
-	NotifyDEBUGBorder = { link = "NotifyBorder" },
 }
