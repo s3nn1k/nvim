@@ -1,4 +1,4 @@
-local palette = require("zenbox_dark.palette")
+local palette = require("gruvbox-dark-soft.palette")
 
 return {
 	DiffAdd = { bg = palette.diff_add },

@@ -2,7 +2,7 @@ return {
 	"nvim-lualine/lualine.nvim",
 	event = "UIEnter",
 	config = function()
-		local palette = require("zenbox_dark.palette")
+		local palette = require("gruvbox-dark-soft.palette")
 
 		local function tab_position()
 			if vim.fn.tabpagenr("$") < 2 then

@@ -3,4 +3,4 @@ require("core.mappings")
 require("core.plugins")
 require("core.lsp")
 
-vim.cmd.colorscheme("zenbox_dark")
+vim.cmd.colorscheme("gruvbox-dark-soft")
