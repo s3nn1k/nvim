@@ -42,11 +42,15 @@ return function()
 		presets = {
 			bottom_search = false,
 			command_palette = false,
+			cmdline_output_to_split = true,
 		},
 
 		views = {
 			cmdline_popup = {
 				size = { width = "60%", height = "auto" },
+			},
+			cmdline_output = {
+				size = "30%",
 			},
 		},
 	})
