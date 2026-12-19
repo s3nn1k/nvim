@@ -13,11 +13,6 @@ vim.diagnostic.config({
 	underline = false,
 })
 
-vim.keymap.set("n", "<leader>d", vim.diagnostic.setqflist, {
-	silent = true,
-	desc = "Diagnostics to quickfix",
-})
-
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
 	callback = function(ev)

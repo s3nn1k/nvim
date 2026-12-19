@@ -92,6 +92,9 @@ return function()
 	vim.keymap.set("n", "<leader>fb", function()
 		require("telescope.builtin").buffers()
 	end, { desc = "Open buffers" })
+	vim.keymap.set("n", "<leader>fd", function()
+		require("telescope.builtin").diagnostics()
+	end, { desc = "Diagnostics" })
 
 	vim.api.nvim_create_autocmd("LspAttach", {
 		group = vim.api.nvim_create_augroup("telescope-lsp", { clear = true }),
