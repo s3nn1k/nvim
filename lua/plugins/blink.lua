@@ -39,8 +39,8 @@ return function()
 				["<C-n>"] = { "select_next", "fallback" },
 				["<C-p>"] = { "select_prev", "fallback" },
 
-				["<Right>"] = { "select_next", "fallback" },
-				["<Left>"] = { "select_prev", "fallback" },
+				["<Up>"] = { "select_prev" },
+				["<Down>"] = { "select_next" },
 			},
 			completion = {
 				menu = {

@@ -51,6 +51,7 @@ return function()
 			},
 			cmdline_output = {
 				size = "30%",
+				close = { keys = { "q", "<leader>q" } },
 			},
 		},
 	})
