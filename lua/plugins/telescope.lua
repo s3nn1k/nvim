@@ -1,3 +1,16 @@
+local git = require("core.git")
+
+local function find_changed(root, base)
+	local command = string.format(
+		"git -c core.quotePath=false diff --name-only --diff-filter=ACMRT %s; git -c core.quotePath=false ls-files --others --exclude-standard",
+		vim.fn.shellescape(base)
+	)
+	require("telescope.builtin").find_files({
+		cwd = root,
+		find_command = { "sh", "-c", command },
+	})
+end
+
 return function()
 	local actions = require("telescope.actions")
 	local actions_set = require("telescope.actions.set")
@@ -92,6 +105,15 @@ return function()
 	vim.keymap.set("n", "<leader>fb", function()
 		require("telescope.builtin").buffers()
 	end, { desc = "Open buffers" })
+	vim.keymap.set("n", "<leader>fg", function()
+		local root = vim.fs.root(0, ".git")
+		local base = root and git.merge_base(root)
+		if not base then
+			vim.notify("No git repo or main branch", vim.log.levels.WARN)
+			return
+		end
+		find_changed(root, base)
+	end, { desc = "Find changed files against main" })
 
 	vim.api.nvim_create_autocmd("LspAttach", {
 		group = vim.api.nvim_create_augroup("telescope-lsp", { clear = true }),

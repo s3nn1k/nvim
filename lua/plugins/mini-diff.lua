@@ -1,7 +1,4 @@
-local function git(dir, ...)
-	local result = vim.system({ "git", "-C", dir, ... }, { text = true }):wait()
-	return result.code == 0 and result.stdout or nil
-end
+local git = require("core.git")
 
 local function file_info(buf_id)
 	if vim.bo[buf_id].buftype ~= "" then
@@ -13,7 +10,7 @@ local function file_info(buf_id)
 	end
 	file = vim.uv.fs_realpath(file) or file
 	local dir = vim.fs.dirname(file)
-	local inside = git(dir, "rev-parse", "--is-inside-work-tree")
+	local inside = git.output(dir, "rev-parse", "--is-inside-work-tree")
 	if not inside or vim.trim(inside) ~= "true" then
 		return nil
 	end
@@ -25,11 +22,11 @@ local function reference_text(buf_id)
 	if not dir then
 		return nil
 	end
-	local base = git(dir, "merge-base", "main", "HEAD")
+	local base = git.merge_base(dir)
 	if not base then
 		return nil
 	end
-	return git(dir, "show", vim.trim(base) .. ":./" .. name) or ""
+	return git.output(dir, "show", base .. ":./" .. name) or ""
 end
 
 local groups = {}
