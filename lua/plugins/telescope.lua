@@ -32,6 +32,7 @@ return function()
 				},
 			},
 			path_display = { "filename_first" },
+			default_mappings = {},
 			mappings = {
 				i = {
 					["<CR>"] = actions.select_default,
@@ -51,29 +52,6 @@ return function()
 
 					["<C-u>"] = jump_up,
 					["<C-d>"] = jump_down,
-
-					["<LeftMouse>"] = false,
-					["<2-LeftMouse>"] = false,
-					["<C-c>"] = false,
-					["<C-x>"] = false,
-					["<C-v>"] = false,
-					["<C-t>"] = false,
-					["<C-f>"] = false,
-					["<PageUp>"] = false,
-					["<PageDown>"] = false,
-					["<M-f>"] = false,
-					["<M-k>"] = false,
-					["<C-q>"] = false,
-					["<M-q>"] = false,
-					["<C-/>"] = false,
-					["<C-_>"] = false,
-					["<C-w>"] = false,
-					["<C-Up>"] = false,
-					["<C-Down>"] = false,
-					["<C-r><C-w>"] = false,
-					["<C-r><C-a>"] = false,
-					["<C-r><C-f>"] = false,
-					["<C-r><C-l>"] = false,
 				},
 			},
 			file_ignore_patterns = {

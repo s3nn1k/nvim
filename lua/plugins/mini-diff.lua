@@ -65,7 +65,15 @@ return function()
 	local diff = require("mini.diff")
 	diff.setup({
 		source = source,
-		mappings = { apply = "", reset = "", textobject = "" },
+		mappings = {
+			apply = "",
+			reset = "",
+			textobject = "",
+			goto_first = "",
+			goto_prev = "",
+			goto_next = "",
+			goto_last = "",
+		},
 	})
 
 	vim.keymap.set("n", "<leader>g", function()
