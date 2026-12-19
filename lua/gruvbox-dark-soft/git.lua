@@ -11,8 +11,7 @@ return {
 	DiffFile = { fg = palette.red, bold = true },
 	DiffLine = { fg = palette.blue },
 	DiffIndexLine = { fg = palette.overlay1 },
-
-	GitSignsAdd = { fg = palette.green },
-	GitSignsChange = { fg = palette.yellow },
-	GitSignsDelete = { fg = palette.red },
+	Added = { fg = palette.green },
+	Changed = { fg = palette.yellow },
+	Removed = { fg = palette.red },
 }
