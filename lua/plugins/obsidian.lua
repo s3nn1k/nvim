@@ -1,3 +1,15 @@
+local function notify_workspace(event)
+	vim.notify("Obsidian: " .. event.data.workspace.name)
+end
+
+local function note_id(title)
+	return title or os.date("%Y-%m-%d-%H%M%S")
+end
+
+local function note_path(path_spec)
+	return (path_spec.dir / tostring(path_spec.id)):with_suffix(".md")
+end
+
 local function new_note_from_template()
 	local source_path = Obsidian.workspace.root
 	require("obsidian.actions").new_from_template(nil, nil, function(new_note)
@@ -22,18 +34,6 @@ local function frontmatter(note)
 		end
 	end
 	return out
-end
-
-local function notify_workspace(event)
-	vim.notify("Obsidian: " .. event.data.workspace.name)
-end
-
-local function note_id(title)
-	return title or os.date("%Y-%m-%d-%H%M%S")
-end
-
-local function note_path(path_spec)
-	return (path_spec.dir / tostring(path_spec.id)):with_suffix(".md")
 end
 
 return function()
@@ -72,6 +72,7 @@ return function()
 			func = frontmatter,
 			sort = { "id", "aliases", "tags", "created", "updated" },
 		},
+
 		templates = {
 			enabled = true,
 			folder = "templates",
@@ -83,7 +84,7 @@ return function()
 			name = "telescope.nvim",
 			tag_mappings = {
 				tag_note = "<C-x>",
-				insert_tag = "<C-l>",
+				insert_tag = "<C-i>",
 			},
 		},
 
