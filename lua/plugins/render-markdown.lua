@@ -2,6 +2,7 @@ return function()
 	require("render-markdown").setup({
 		preset = "obsidian",
 		sign = { enabled = false },
+		completions = { lsp = { enabled = true } },
 	})
 
 	vim.api.nvim_create_autocmd("FileType", {
