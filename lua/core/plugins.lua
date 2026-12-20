@@ -13,7 +13,7 @@ vim.pack.add({
 	{ src = "https://github.com/stevearc/conform.nvim" },
 	{ src = "https://github.com/stevearc/oil.nvim" },
 	{ src = "https://github.com/obsidian-nvim/obsidian.nvim" },
-	{ src = "https://github.com/s3nn1k/sqlrun" },
+	{ src = "https://github.com/s3nn1k/psqlrun" },
 })
 
 for _, name in ipairs({
@@ -27,7 +27,7 @@ for _, name in ipairs({
 	"conform",
 	"oil",
 	"obsidian",
-	"sqlrun",
+	"psqlrun",
 }) do
 	require("plugins." .. name)()
 end
