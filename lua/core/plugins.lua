@@ -13,7 +13,7 @@ vim.pack.add({
 	{ src = "https://github.com/stevearc/conform.nvim" },
 	{ src = "https://github.com/stevearc/oil.nvim" },
 	{ src = "https://github.com/obsidian-nvim/obsidian.nvim" },
-	{ src = "https://github.com/s3nn1k/psqlrun" },
+	{ src = "https://github.com/s3nn1k/psqlrun.nvim" },
 })
 
 for _, name in ipairs({
